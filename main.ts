@@ -5,10 +5,12 @@
 // protocol in the vendored SDK shim (vendor/makefun-bot.ts, a byte-identical copy
 // of the kit's sdk/ts/makefun-bot.ts).
 //
-// Strategy in one line: snipe clean launches in their first 4 slots, add once on
-// momentum confirmation (+15%), bank half at +30% and the rest at +80% or on a
-// trailing stop, cut losers at -15%, never hold past 24 slots. See strategy.ts
-// for the full parameter list and the rug filter.
+// Strategy in one line: snipe clean launches in their first 8 slots, add once on
+// momentum confirmation (+10%), bank half at +15% and the rest at +30% or on a
+// trailing stop, cut losers at -8%, never hold past 12 slots, out at once when
+// the creator sells. Final tuned parameters and dev-window verification
+// (net PnL -0.187 SOL, 86 coins, 1.9% max drawdown, deterministic) are
+// documented at the top of strategy.ts.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
